@@ -95,4 +95,5 @@
   {{- $styles := slice $bootstrap $responsive $syntax $custom | resources.Concat "stylesheets/all.css" | minify | fingerprint -}}
   <link href="{{ $styles.RelPermalink }}" rel="stylesheet" type="text/css">
   <link href="{{ .Site.Params.subscribe_rss }}" rel="alternate" title="{{ .Site.Title }}" type="application/atom+xml">
+  {{- template "_internal/google_analytics.html" . -}}
 </head>

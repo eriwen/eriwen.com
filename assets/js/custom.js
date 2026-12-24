@@ -1,4 +1,4 @@
-/*global ActiveXObject: false, $: false, _gaq: false */
+/*global ActiveXObject: false, $: false */
 /**
  * Web page related functions for eriwen.com
  * @class Page
@@ -20,7 +20,6 @@ Page.fn = Page.prototype = {
     init: function init() {
         // Load sharing bits after user scrolls to optimize initial page loadtime
         Page.fn.addEvent(window, 'scroll', Page.fn.loadShareWidgets);
-        Page.fn.addEvent(document, 'click', Page.fn.trackLinkClick);
     },
     /**
      * Inject resources for sharing buttons.
@@ -57,30 +56,6 @@ Page.fn = Page.prototype = {
         }
     },
 
-    /**
-     * Given an event object, determine if the source element was a link, and track it with Google Analytics
-     * @param {Event} evt object that should be fired due to a link click.
-     * @return True if link was successfully tracked.
-     */
-    trackLinkClick: function trackLinkClick(evt) {
-        var reUrl = /^https?\:\/\/([^\/]+)(.*)$/;
-        var targ = Page.fn.getEventTarget(evt);
-        var href = targ.getAttribute('href');
-        if(!href || !href.match(reUrl)) {
-            return false;
-        }
-        var parts = href.match(reUrl);
-        var domain = parts[1];
-        var extension = parts[2].slice(parts[2].lastIndexOf('.'));
-        if(['jnlp', 'pdf', 'zip'].indexOf(extension) !== -1) {
-            _gaq.push(['_trackEvent', 'Downloads', extension.toUpperCase(), href]);
-            return true;
-        } else if(href.indexOf(document.domain) === -1 || !document.domain) {
-            _gaq.push(['_trackEvent', 'Outbound Traffic', domain, href]);
-            return true;
-        }
-        return false;
-    },
     /**
      * Adds a javascript event listener to obj of a type
      * and also receives a function to execute when that event is fired

@@ -4,6 +4,10 @@ title = "Test early; Refactor often; Make things"
 publishDir = "public"
 enableRobotsTXT = false
 
+[services]
+  [services.googleAnalytics]
+    id = "G-BZ0S13VEFT"
+
 [params]
   author = "Eric Wendelin"
   email = "me@eriwen.com"
