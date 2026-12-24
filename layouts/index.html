@@ -1,0 +1,56 @@
+{{ define "main" }}
+<div class="home span8 offset2">
+  <div class="hero-unit">
+    <h1>Boom! Headshot!</h1>
+    <p>My name is Eric Wendelin. A few things about me. I'm a:</p>
+    <ul class="about">
+      <li>&rsaquo; <a href="https://linkedin.com/in/eriwen">Principal Engineer</a> at <a href="https://www.netflix.com">Netflix</a></li>
+      <li>&rsaquo; Open-source <a href="{{ .Site.Params.subscribe_github }}">software enthusiast</a></li>
+      <li>&rsaquo; Software pragmatist and <a href="https://www.slideshare.net/emwendelin">speaker</a></li>
+      <li>&rsaquo; Advocate for balance, user focus, and boston terriers</li>
+    </ul>
+  </div>
+  <section class="section">
+    <header>
+      <h3>Recent Posts<a class="header-aside" href="/archives/" itemprop="url"><span itemprop="name">all posts</span></a></h3>
+    </header>
+    <ul class="posts promolist" role="navigation" itemscope itemtype="https://schema.org/SiteNavigationElement">
+      <li><a href="https://blog.gradle.org/gradle-flaky-test-retry-plugin">Introducing flaky test mitigation tools for Gradle</a><time datetime="2020-01-13T06:00:00-07:00" pubdate="">Jan 13 2020</time></li>
+      <li><a href="/analytics/analyzing-library-use-bigquery-github-activity/">Analyzing library use with BigQuery</a><time datetime="2019-07-14T06:00:00-07:00" pubdate="">Jul 14 2019</time></li>
+      <li><a href="https://blog.gradle.org/documentation-samples-testing-exemplar">Introducing Exemplar for Automated Samples Testing</a><time datetime="2019-08-09T06:00:00-07:00" pubdate="">Oct 9 2018</time></li>
+      <li><a href="https://blog.gradle.org/github-issues">Now Open: GitHub Issues for Gradle</a><time datetime="2016-10-19T06:00:00-07:00" pubdate="">Oct 19 2016</time></li>
+      <li><a href="/leadership/communication/">Awakening the Engineering Lead Within - Part 1: Communication</a><time datetime="2016-06-30T06:00:00-07:00" pubdate="">Jun 30 2016</time></li>
+      <li><a href="/opinion/todo-comments/">Task-Oriented Comments</a><time datetime="2013-03-19T03:00:00-06:00" pubdate="">Mar 19 2013</time></li>
+      <li><a href="/tools/best-intellij-plugin-ever-key-promoter/">Best IntelliJ Plugin Ever: Key Promoter</a><time datetime="2013-02-07T07:32:00-07:00" pubdate="">Feb 07 2013</time></li>
+      <li><a href="/performance/make-octopress-fast/">Making Octopress Fast</a><time datetime="2013-01-21T00:00:00-07:00" pubdate="">Jan 21 2013</time></li>
+    </ul>
+  </section>
+  <section class="section" id="projects">
+    <header>
+      <h3>Popular Projects<a class="header-aside" href="{{ .Site.Params.subscribe_github }}">all projects</a></h3>
+    </header>
+    <ul class="projects promolist" role="navigation" itemscope itemtype="https://schema.org/SiteNavigationElement">
+      <li><span class="project"><a href="https://stacktracejs.com">stacktrace.js</a><span class="project-description">Framework-agnostic, micro-library for getting stack traces in all web browsers</span></span><span class="watch"><a href="https://github.com/stacktracejs/stacktrace.js">source</a></span></li>
+      <li><span class="project"><a href="https://github.com/gradle/gradle-completion">gradle-completion</a><span class="project-description">Gradle tab completion for bash and zsh</span></span><span class="watch"><a href="https://github.com/gradle/gradle-completion">source</a></span></li>
+      <li><span class="project"><a href="https://github.com/gradle/exemplar">Exemplar</a><span class="project-description">Discover and verify code samples and services</span></span><span class="watch"><a href="https://github.com/gradle/exemplar">source</a></span></li>
+      <li><span class="project"><a href="https://github.com/stacktracejs/error-stack-parser">error-stack-parser</a><span class="project-description">Extract meaning from JS Errors</span></span><span class="watch"><a href="https://github.com/stacktracejs/error-stack-parser">source</a></span></li>
+      <li><span class="project"><a href="https://eriwen.github.io/lcov-to-cobertura-xml">lcov to Cobertura</a><span class="project-description">Converts lcov files to Cobertura-compatible XML reports for CI</span></span><span class="watch"><a href="https://github.com/eriwen/lcov-to-cobertura-xml">source</a></span></li>
+      <li><span class="project"><a href="https://github.com/eriwen/dotfiles">dotfiles</a><span class="project-description">My system config, curated from many stolen ideas</span></span><span class="watch"><a href="https://github.com/eriwen/dotfiles">source</a></span></li>
+    </ul>
+  </section>
+  <section class="section" id="talks">
+    <header>
+      <h3>Talks and Screencasts<a class="header-aside" href="https://www.slideshare.net/emwendelin">all talks</a></h3>
+    </header>
+    <ul class="talks promolist" role="navigation" itemscope itemtype="https://schema.org/SiteNavigationElement">
+      <li><a href="https://gradle.com/blog/prevent-flaky-tests/">Preventing Flaky Tests from Ruining your Test Suite</a><time>Feb 2020</time></li>
+      <li><a href="https://gradle.com/blog/webinar-whats-new-in-gradle-5.0/">What's new in Gradle 5.0</a><time>Dec 2018</time></li>
+      <li><a href="https://www.slideshare.net/emwendelin/whats-new-in-gradle-40">What's new in Gradle 4.0</a><time>Oct 2017</time></li>
+      <li><a href="https://vimeo.com/44848776">Gradle JS Intro</a><time>Jul 2012</time></li>
+      <li><a href="https://www.slideshare.net/emwendelin/javascript-ci">Javascript + Jenkins = Winning</a><time>Dec 2011</time></li>
+      <li><a href="https://www.slideshare.net/emwendelin/test-your-javascript">Test Your Javascript!</a><time>Dec 2011</time></li>
+      <li><a href="https://www.slideshare.net/emwendelin/intro-to-hadoop">Intro to Hadoop</a><time>Nov 2010</time></li>
+    </ul>
+  </section>
+</div>
+{{ end }}

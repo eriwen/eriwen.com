@@ -1,0 +1,23 @@
+{{- if and .Site.Params.disqus_short_name (eq .Params.comments true) -}}
+<script type="text/javascript">
+  var disqus_shortname = '{{ .Site.Params.disqus_short_name }}';
+  var disqus_identifier = '{{ .Permalink }}';
+  var disqus_url = '{{ .Permalink }}';
+  (function () {
+    var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true;
+    dsq.src = 'https://' + disqus_shortname + '.disqus.com/embed.js';
+    (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+  }());
+</script>
+{{- end -}}
+{{- $js := resources.Get "js/custom.js" | minify | fingerprint -}}
+<script type="text/javascript">
+  window.__permalink = "{{ .Permalink }}";
+  window.__title = "{{ .Title }}";
+  (function() {
+    var s = document.createElement('script'); s.type = 'text/javascript'; s.async = true;
+    s.src = '{{ $js.RelPermalink }}';
+    var s0 = document.getElementsByTagName('script')[0]; s0.parentNode.insertBefore(s, s0);
+  })();
+</script>
+<script src="/javascripts/stacktrace.min.js" defer></script>

@@ -1,0 +1,10 @@
+{{ define "main" }}
+<article role="article" class="offset2 span8">
+  {{- if .Title }}
+  <header class="page-header">
+    <h1 class="entry-title">{{ .Title }}</h1>
+  </header>
+  {{- end }}
+  {{ .Content }}
+</article>
+{{ end }}

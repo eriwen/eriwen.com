@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en" itemscope itemtype="https://schema.org/WebPage">
+{{- partial "head.html" . -}}
+<body class="no-sidebar">
+  <nav role="navigation" itemscope itemtype="https://schema.org/SiteNavigationElement">
+    {{- partial "navigation.html" . -}}
+  </nav>
+  <div class="container" role="main">
+    <div class="row">
+      {{- block "main" . }}{{ end -}}
+    </div>
+  </div>
+  {{- block "footer" . -}}
+    {{- partial "footer.html" . -}}
+  {{- end -}}
+  {{- block "after_footer" . }}{{ end -}}
+</body>
+</html>

@@ -1,0 +1,25 @@
+<footer role="contentinfo" class="page-footer">
+  <div class="container hidden-phone">
+    <div class="row">
+      <div class="offset2 span8 footer-wrapper">
+        <div class="span5 related-posts">
+          <h3>Related Posts</h3>
+          <ul class="related-posts" role="navigation">
+            {{- $related := .Site.RegularPages.Related . | first 5 -}}
+            {{- if not $related -}}
+              {{- $related = (where .Site.RegularPages "Section" "posts") | first 5 -}}
+            {{- end -}}
+            {{- range $related }}
+            <li>&rsaquo; <a href="{{ .Permalink }}">{{ .Title }}</a></li>
+            {{- end }}
+          </ul>
+        </div>
+        <div class="span3 about-eric-footer">
+          <h3>About the author</h3>
+          <p>Eric Wendelin is a <a href="https://linkedin.com/in/eriwen">Principal Engineer</a> at <a href="https://www.netflix.com">Netflix</a>. He is an <a href="{{ .Site.Params.subscribe_github }}">open-source fanatic</a> and <a href="https://www.slideshare.net/emwendelin">speaker</a>.</p>
+          <p><a href="{{ .Site.Params.subscribe_twitter }}" class="twitter-follow-button" data-show-count="false">Follow @eriwen</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

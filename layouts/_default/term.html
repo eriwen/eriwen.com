@@ -1,0 +1,14 @@
+{{ define "main" }}
+<article role="article" class="offset2 span8">
+  <header class="page-header">
+    <h1 class="entry-title">Category: {{ .Title }}</h1>
+  </header>
+  <div id="blog-archives" class="category">
+    <ul class="promolist">
+      {{- range .Pages.ByDate.Reverse }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" pubdate>{{ .Date.Format "Jan 02 2006" }}</time></li>
+      {{- end }}
+    </ul>
+  </div>
+</article>
+{{ end }}

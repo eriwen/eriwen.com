@@ -1,6 +1,5 @@
-_site
-.sass-cache
-.jekyll-metadata
-public
-
+public/
+resources/
+.hugo_build.lock
+.DS_Store
 .idea/

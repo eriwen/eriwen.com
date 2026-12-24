@@ -1,0 +1,12 @@
+{{ define "main" }}
+<article role="article" class="offset2 span8">
+  <header class="page-header">
+    <h1 class="entry-title">Categories</h1>
+  </header>
+  <ul class="promolist">
+    {{- range .Data.Terms.Alphabetical }}
+    <li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a><time>{{ .Count }} {{ if eq .Count 1 }}post{{ else }}posts{{ end }}</time></li>
+    {{- end }}
+  </ul>
+</article>
+{{ end }}

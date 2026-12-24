@@ -1,0 +1,54 @@
+baseURL = "https://www.eriwen.com/"
+locale = "en-us"
+title = "Test early; Refactor often; Make things"
+publishDir = "public"
+enableRobotsTXT = false
+
+[params]
+  author = "Eric Wendelin"
+  email = "me@eriwen.com"
+  description = "Eric Wendelin's Blog"
+  subscribe_github = "https://github.com/eriwen"
+  subscribe_twitter = "https://twitter.com/eriwen"
+  subscribe_rss = "http://feeds.feedburner.com/EricWendelin"
+  disqus_short_name = "testearlyrefactoroften"
+
+[taxonomies]
+  category = "categories"
+
+[permalinks]
+  [permalinks.page]
+    posts = "/posts/:slugorcontentbasename/"
+  [permalinks.term]
+    categories = "/category/:slug/"
+  [permalinks.taxonomy]
+    categories = "/category/"
+
+[mediaTypes]
+  [mediaTypes."application/atom+xml"]
+    suffixes = ["xml"]
+
+[outputFormats]
+  [outputFormats.ATOM]
+    mediaType = "application/atom+xml"
+    baseName = "atom"
+    isPlainText = false
+    rel = "alternate"
+    noUgly = true
+
+[outputs]
+  home = ["HTML", "ATOM"]
+  section = ["HTML"]
+  taxonomy = ["HTML"]
+  term = ["HTML"]
+  page = ["HTML"]
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.highlight]
+    style = "friendly"
+    noClasses = true
+    lineNos = false
+    guessSyntax = true

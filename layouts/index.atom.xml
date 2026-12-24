@@ -1,0 +1,23 @@
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>" | safeHTML }}
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title><![CDATA[{{ .Site.Title }}]]></title>
+  <link href="{{ .Site.BaseURL }}atom.xml" rel="self"/>
+  <link href="{{ .Site.BaseURL }}"/>
+  <updated>{{ now.Format "2006-01-02T15:04:05Z07:00" }}</updated>
+  <id>{{ .Site.BaseURL }}</id>
+  <author>
+    <name><![CDATA[{{ .Site.Params.author }}]]></name>
+    {{- with .Site.Params.email }}
+    <email><![CDATA[{{ . }}]]></email>
+    {{- end }}
+  </author>
+  {{- range (where .Site.RegularPages "Section" "posts").ByDate.Reverse | first 10 }}
+  <entry>
+    <title type="html"><![CDATA[{{ .Title }}]]></title>
+    <link href="{{ .Permalink }}"/>
+    <updated>{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}</updated>
+    <id>{{ .Permalink }}</id>
+    <content type="html"><![CDATA[{{ .Content }}]]></content>
+  </entry>
+  {{- end }}
+</feed>

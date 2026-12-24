@@ -1,0 +1,91 @@
+{{ define "main" }}
+<article class="hentry offset2 span8" role="article">
+  <header class="page-header">
+    <h1 class="entry-title">{{ .Title }}</h1>
+  </header>
+  <div class="entry-content">
+    {{ .Content }}
+    <p class="meta">
+      Posted on <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" pubdate>{{ .Date.Format "Jan 2, 2006" }}</time>
+      {{- with .Params.categories }}
+      under
+      <span class="categories">
+        {{- range $i, $cat := . -}}
+          {{- if $i }}, {{ end -}}
+          <a class="category" href="{{ printf "/category/%s/" ($cat | urlize) }}">{{ $cat }}</a>
+        {{- end -}}
+      </span>
+      {{- end }}
+    </p>
+  </div>
+  <footer>
+    {{- if ne .Params.sharing false }}
+    <div id="share" class="sharing visible-desktop">
+      <div class="row">
+        <div class="span2" id="twitter-container"></div>
+        <div class="span2" id="gplusone-container"></div>
+        <div class="span2" id="reddit-container"></div>
+        <div class="span2" id="hn-container"></div>
+      </div>
+    </div>
+    {{- end }}
+    {{- if and .Site.Params.disqus_short_name (eq .Params.comments true) }}
+    <section>
+      <h3>Comments</h3>
+      <div id="disqus_thread" aria-live="polite">
+        <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+      </div>
+    </section>
+    {{- end }}
+  </footer>
+</article>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": {{ .Permalink | jsonify }}
+  },
+  "headline": {{ .Title | truncate 110 | jsonify }},
+  "description": {{ (.Summary | plainify | replaceRE "\\s+" " " | truncate 210) | jsonify }},
+  "image": {
+    "@type": "ImageObject",
+    "url": "{{ .Site.BaseURL }}{{ if .Params.image.url }}{{ strings.TrimPrefix "/" .Params.image.url }}{{ else }}images/knowledge-graph-photo.jpg{{ end }}",
+    "width": {{ if .Params.image.width }}{{ .Params.image.width }}{{ else }}696{{ end }},
+    "height": {{ if .Params.image.height }}{{ .Params.image.height }}{{ else }}696{{ end }}
+  },
+  "datePublished": {{ .Date.Format "2006-01-02T15:04:05Z07:00" | jsonify }},
+  "author": {
+    "@type": "Person",
+    "name": {{ .Site.Params.author | jsonify }}
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": {{ .Site.Params.author | jsonify }},
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.eriwen.com/images/knowledge-graph-photo.jpg?20170301",
+      "width": 60,
+      "height": 60
+    }
+  }
+}
+</script>
+{{ end }}
+
+{{ define "footer" }}
+  {{- partial "post_footer.html" . -}}
+{{ end }}
+
+{{ define "after_footer" }}
+  {{- partial "after_footer.html" . -}}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "url": "https://www.eriwen.com",
+    "name": "Eric Wendelin's Blog"
+  }
+  </script>
+{{ end }}
